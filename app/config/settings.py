@@ -29,7 +29,7 @@ def _load_aws_secret() -> dict[str, Any]:
     if not secret_id:
         return {}
     try:
-        import boto3
+        import boto3  # type: ignore[import-untyped]
 
         client = boto3.client("secretsmanager", region_name=os.getenv("AWS_REGION"))
         response = client.get_secret_value(SecretId=secret_id)

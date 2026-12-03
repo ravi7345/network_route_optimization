@@ -46,7 +46,12 @@ def shortest_route(db: Session, source: str, destination: str) -> dict:
             'SELECT id, source_id AS source, destination_id AS target, latency AS cost FROM edges', :src, :dst, directed := true) ORDER BY seq"""), {"src": src, "dst": dst}).all()
         ids = [row.node for row in rows]
         if ids:
-            names = dict(db.execute(select(Node.id, Node.name).where(Node.id.in_(ids))).all())
+            names: dict[int, str] = {
+                node_id: name
+                for node_id, name in db.execute(
+                    select(Node.id, Node.name).where(Node.id.in_(ids))
+                ).all()
+            }
             path, latency = [names[i] for i in ids], float(rows[-1].agg_cost)
         else:
             path, latency = None, None
