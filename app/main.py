@@ -27,6 +27,7 @@ app = FastAPI(
     ],
 )
 app.include_router(router)
+logger = logging.getLogger(__name__)
 
 
 @app.middleware("http")
@@ -34,5 +35,11 @@ async def request_id(request: Request, call_next):
     request_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
     response = await call_next(request)
     response.headers["X-Request-ID"] = request_id
-    logging.info("request_id=%s method=%s path=%s status=%s", request_id, request.method, request.url.path, response.status_code)
+    logger.info(
+        "request_id=%s method=%s path=%s status=%s",
+        request_id,
+        request.method,
+        request.url.path,
+        response.status_code,
+    )
     return response

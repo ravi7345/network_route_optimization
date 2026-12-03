@@ -19,7 +19,7 @@ def _load_local_config() -> dict[str, Any]:
     except (OSError, json.JSONDecodeError) as exc:
         raise RuntimeError(f"Could not read local config file: {LOCAL_CONFIG_PATH}") from exc
     if not isinstance(data, dict):
-        raise RuntimeError("api.json must contain a JSON object")
+        raise TypeError("api.json must contain a JSON object")
     return data
 
 
@@ -42,7 +42,7 @@ def _load_aws_secret() -> dict[str, Any]:
             raise
         raise RuntimeError("Could not load application configuration from AWS Secrets Manager") from exc
     if not isinstance(secret_data, dict):
-        raise RuntimeError("AWS secret must contain a JSON object")
+        raise TypeError("AWS secret must contain a JSON object")
     return secret_data
 
 
